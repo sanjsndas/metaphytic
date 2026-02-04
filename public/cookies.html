@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies Policy | Metaphytic Garden Codex</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d528a;
+            --accent-blue: #4a90e2;
+            --light-blue: #ebf8ff;
+            --text-dark: #2d3748;
+            --text-light: #f7fafc;
+            --off-white: #f8f9fa;
+            --success-green: #48bb78;
+            --warning-yellow: #ecc94b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .policy-hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 82, 138, 0.9)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .policy-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .policy-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .policy-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 0 0 3rem;
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-blue);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Policy Content */
+        .policy-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .policy-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .policy-section h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .policy-section h3 {
+            color: var(--secondary-blue);
+            font-size: 1.4rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .policy-section p {
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .policy-section ul, .policy-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .policy-section li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background-color: var(--light-blue);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cookie-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .cookie-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cookie-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .cookie-table tr:hover {
+            background-color: var(--light-blue);
+        }
+
+        .cookie-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .essential {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+
+        .functional {
+            background-color: #bee3f8;
+            color: #2c5282;
+        }
+
+        .analytics {
+            background-color: #e9d8fd;
+            color: #553c9a;
+        }
+
+        .advertising {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+        }
+
+        /* Cookie Consent Banner */
+        .cookie-consent-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+        }
+
+        .cookie-banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .cookie-banner-text {
+            flex: 1;
+        }
+
+        .cookie-banner-text p {
+            margin-bottom: 0.5rem;
+        }
+
+        .cookie-banner-text a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .cookie-banner-text a:hover {
+            text-decoration: underline;
+        }
+
+        .cookie-banner-actions {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .cookie-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cookie-accept {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+        }
+
+        .cookie-accept:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .cookie-settings {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .cookie-settings:hover {
+            background-color: var(--light-blue);
+        }
+
+        .cookie-reject {
+            background-color: transparent;
+            color: #718096;
+            border: 2px solid #cbd5e0;
+        }
+
+        .cookie-reject:hover {
+            background-color: #f7fafc;
+        }
+
+        /* Cookie Settings Modal */
+        .cookie-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .cookie-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cookie-option:last-child {
+            border-bottom: none;
+        }
+
+        .cookie-option-info h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .cookie-option-info p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--accent-blue);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-blue);
+            bottom: 0;
+            left: 0;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info i {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .policy-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cookie-banner-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .policy-hero {
+                padding: 3rem 1rem;
+            }
+
+            .policy-hero h1 {
+                font-size: 2rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 2rem;
+            }
+
+            .mobile-nav {
+                display: none;
+                width: 100%;
+                text-align: center;
+                padding-top: 1rem;
+            }
+
+            .mobile-nav.active {
+                display: block;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .policy-content {
+                padding: 1.5rem;
+            }
+            
+            .cookie-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container, .header-container, .footer-container {
+                padding: 0 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cookie-option {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .cookie-banner-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-consent-banner" id="cookieBanner">
+        <div class="cookie-banner-content">
+            <div class="cookie-banner-text">
+                <p><strong>We use cookies to enhance your browsing experience.</strong></p>
+                <p>This website uses cookies to improve functionality, analyze traffic, and personalize content. By continuing to use our site, you consent to our use of cookies as described in our <a href="cookies.html">Cookies Policy</a>.</p>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-accept" id="acceptAllCookies">Accept All</button>
+                <button class="cookie-btn cookie-settings" id="cookieSettingsBtn">Customize</button>
+                <button class="cookie-btn cookie-reject" id="rejectNonEssential">Reject Non-Essential</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div class="cookie-modal" id="cookieModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cookie Preferences</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Manage your cookie preferences below. Essential cookies are required for the website to function and cannot be disabled.</p>
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <h4>Essential Cookies <span class="cookie-type essential">Always Active</span></h4>
+                        <p>These cookies are necessary for the website to function and cannot be switched off. They are usually only set in response to actions made by you such as setting your privacy preferences, logging in, or filling in forms.</p>
+                    </div>
+                </div>
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <h4>Functional Cookies <span class="cookie-type functional">Optional</span></h4>
+                        <p>These cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third-party providers whose services we have added to our pages.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="functionalCookies" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <h4>Analytics Cookies <span class="cookie-type analytics">Optional</span></h4>
+                        <p>These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="analyticsCookies" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="cookie-option">
+                    <div class="cookie-option-info">
+                        <h4>Advertising Cookies <span class="cookie-type advertising">Optional</span></h4>
+                        <p>These cookies may be set through our site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant advertisements on other sites.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="advertisingCookies">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="cookie-btn cookie-settings" id="savePreferences">Save Preferences</button>
+                    <button class="cookie-btn cookie-accept" id="acceptSelected">Accept Selected</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Metaphytic <span>Garden Codex</span></h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="mobile-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="cookies.html">Cookies Policy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Policy Hero Section -->
+    <section class="policy-hero">
+        <div class="policy-hero-content">
+            <h1>Cookies Policy</h1>
+            <p>Understanding how we use cookies and similar technologies to enhance your gardening experience on our website.</p>
+            <p style="font-size: 1rem; margin-top: 1rem;"><i class="fas fa-info-circle"></i> Last updated: September 15, 2023</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="policy-content">
+            <div class="policy-section">
+                <h2>What Are Cookies?</h2>
+                <p>Cookies are small text files that are placed on your computer, smartphone, or other device when you visit a website. They are widely used to make websites work more efficiently and provide information to the website owners.</p>
+                <p>At Metaphytic Garden Codex, we use cookies to enhance your browsing experience, analyze website traffic, and personalize content based on your gardening interests and location.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Did you know?</strong> The term "cookie" comes from "magic cookie," a concept in computing where a token or piece of data is passed between programs. Just as cookies in gardening help plants grow, digital cookies help your browsing experience flourish!</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <h2>How We Use Cookies</h2>
+                <p>We use cookies for various purposes, including:</p>
+                <ul>
+                    <li><strong>Essential Operation:</strong> Cookies necessary for the website to function properly, such as maintaining your login session or shopping cart.</li>
+                    <li><strong>Personalization:</strong> Remembering your preferences, such as your location for gardening zone information or recently viewed plants.</li>
+                    <li><strong>Analytics:</strong> Understanding how visitors use our website so we can improve its design and functionality.</li>
+                    <li><strong>Marketing:</strong> Showing you relevant gardening content and advertisements based on your interests.</li>
+                    <li><strong>Security:</strong> Protecting our website and your information from unauthorized access.</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h2>Types of Cookies We Use</h2>
+                <p>We classify our cookies into the following categories:</p>
+                
+                <table class="cookie-table">
+                    <thead>
+                        <tr>
+                            <th>Cookie Type</th>
+                            <th>Purpose</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="cookie-type essential">Essential</span> Session Cookies</td>
+                            <td>Maintain your login status and shopping cart during your visit</td>
+                            <td>Session (deleted when browser closes)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cookie-type essential">Essential</span> Security Cookies</td>
+                            <td>Protect against cross-site request forgery (CSRF) attacks</td>
+                            <td>Up to 24 hours</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cookie-type functional">Functional</span> Preference Cookies</td>
+                            <td>Remember your language, region, and gardening zone preferences</td>
+                            <td>Up to 1 year</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cookie-type functional">Functional</span> Personalization Cookies</td>
+                            <td>Remember plants you've viewed and gardening articles you've read</td>
+                            <td>Up to 30 days</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cookie-type analytics">Analytics</span> Performance Cookies</td>
+                            <td>Analyze how visitors use our website to improve performance</td>
+                            <td>Up to 2 years</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cookie-type advertising">Advertising</span> Targeting Cookies</td>
+                            <td>Display relevant gardening advertisements based on your interests</td>
+                            <td>Up to 90 days</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="policy-section">
+                <h2>Third-Party Cookies</h2>
+                <p>In addition to our own cookies, we may also use various third-party cookies to report usage statistics, deliver advertisements, and provide social media features. These include:</p>
+                
+                <h3>Google Analytics</h3>
+                <p>We use Google Analytics to collect information about how visitors use our website. The cookies collect information in an anonymous form, including the number of visitors, where visitors have come from, and the pages they visit.</p>
+                
+                <h3>Social Media Cookies</h3>
+                <p>These cookies are set by social media services we've added to our website to enable you to share content with your friends and networks. They can track your browser across other sites and build a profile of your interests.</p>
+                
+                <h3>Advertising Cookies</h3>
+                <p>We may use advertising cookies to show you relevant gardening advertisements on other websites. These cookies remember that you have visited our website and share this information with other organizations, such as advertisers.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2>Managing Your Cookie Preferences</h2>
+                <p>You have the right to choose whether to accept or reject cookies. You can manage your cookie preferences in several ways:</p>
+                
+                <h3>Browser Settings</h3>
+                <p>Most web browsers allow you to control cookies through their settings. You can usually find these settings in the "Options" or "Preferences" menu of your browser. Common options include:</p>
+                <ul>
+                    <li>Blocking all cookies</li>
+                    <li>Blocking third-party cookies only</li>
+                    <li>Deleting all cookies when you close your browser</li>
+                    <li>Whitelisting specific websites</li>
+                </ul>
+                <p>Please note that blocking all cookies may affect your ability to use some features of our website.</p>
+                
+                <h3>Our Cookie Consent Tool</h3>
+                <p>When you first visit our website, you will see a cookie consent banner that allows you to accept all cookies, reject non-essential cookies, or customize your preferences. You can change these preferences at any time by clicking the "Cookie Preferences" link in the footer of our website.</p>
+                
+                <h3>Opt-Out Tools</h3>
+                <p>For third-party advertising cookies, you can opt out through the following services:</p>
+                <ul>
+                    <li><a href="https://optout.aboutads.info/" target="_blank">Digital Advertising Alliance (DAA) Opt-Out Tool</a></li>
+                    <li><a href="https://www.youronlinechoices.com/" target="_blank">European Interactive Digital Advertising Alliance (EDAA) Opt-Out Tool</a></li>
+                    <li><a href="https://tools.google.com/dlpage/gaoptout" target="_blank">Google Analytics Opt-Out Browser Add-on</a></li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h2>Specific Cookies We Use</h2>
+                <p>Below is a more detailed list of specific cookies used on our website:</p>
+                
+                <h3>Essential Cookies</h3>
+                <ul>
+                    <li><strong>session_id:</strong> Maintains your login session - Expires when browser closes</li>
+                    <li><strong>cart_id:</strong> Stores your shopping cart items - Expires after 7 days</li>
+                    <li><strong>csrf_token:</strong> Security token to prevent attacks - Expires when browser closes</li>
+                </ul>
+                
+                <h3>Functional Cookies</h3>
+                <ul>
+                    <li><strong>preferred_garden_zone:</strong> Remembers your USDA hardiness zone - Expires after 1 year</li>
+                    <li><strong>recently_viewed:</strong> Stores plants you've recently viewed - Expires after 30 days</li>
+                    <li><strong>language_preference:</strong> Remembers your language selection - Expires after 1 year</li>
+                </ul>
+                
+                <h3>Analytics Cookies</h3>
+                <ul>
+                    <li><strong>_ga:</strong> Google Analytics - Distinguishes users - Expires after 2 years</li>
+                    <li><strong>_gid:</strong> Google Analytics - Distinguishes users - Expires after 24 hours</li>
+                    <li><strong>_gat:</strong> Google Analytics - Throttles request rate - Expires after 1 minute</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h2>Changes to This Policy</h2>
+                <p>We may update this Cookies Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new policy on this page with an updated "Last Updated" date.</p>
+                <p>We encourage you to review this policy periodically to stay informed about how we use cookies.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2>Contact Us</h2>
+                <p>If you have any questions about our use of cookies, please contact us:</p>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:privacy@metaphyticgardencodex.com">privacy@metaphyticgardencodex.com</a></li>
+                    <li><strong>Phone:</strong> (555) 123-GROW (4769)</li>
+                    <li><strong>Mail:</strong> Metaphytic Garden Codex, 123 Botanical Way, Greendale, GD 56789</li>
+                </ul>
+                <p>For more information about cookies in general, you may visit <a href="https://www.allaboutcookies.org" target="_blank">www.allaboutcookies.org</a>.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <p><strong>Gardening Tip:</strong> Just as plants need the right conditions to thrive, websites need certain cookies to function optimally. By allowing functional cookies, you help us create a more personalized gardening experience tailored to your specific needs and interests.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Metaphytic Garden Codex</h3>
+                <p>Your comprehensive guide to gardening wisdom, techniques, and inspiration. Cultivate knowledge, grow beauty, and harvest joy with our extensive gardening resources.</p>
+                <div class="contact-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <p><strong>Address:</strong></p>
+                        <p>123 Botanical Way, Greendale, GD 56789</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <p><strong>Phone:</strong></p>
+                        <p>(555) 123-GROW (4769)</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <p><strong>Email:</strong></p>
+                        <p>info@metaphyticgardencodex.com</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Gardening Tips</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Plant Database</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Legal & Privacy</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="privacy.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="cookies.html"><i class="fas fa-chevron-right"></i> Cookies Policy</a></li>
+                    <li><a href="#" id="cookiePreferencesLink"><i class="fas fa-chevron-right"></i> Cookie Preferences</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Disclaimer</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our monthly gardening newsletter for seasonal tips, plant highlights, and exclusive content.</p>
+                <div style="margin-top: 1.5rem;">
+                    <input type="email" placeholder="Your email address" style="width: 100%; padding: 0.8rem; border-radius: 5px; border: none; margin-bottom: 0.8rem;">
+                    <button style="width: 100%; padding: 0.8rem; background-color: var(--accent-blue); color: white; border: none; border-radius: 5px; font-weight: 600; cursor: pointer;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Metaphytic Garden Codex. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for gardeners everywhere.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (nav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Cookie Consent Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cookieBanner = document.getElementById('cookieBanner');
+            const cookieModal = document.getElementById('cookieModal');
+            const cookieSettingsBtn = document.getElementById('cookieSettingsBtn');
+            const closeModalBtn = document.getElementById('closeModal');
+            const acceptAllBtn = document.getElementById('acceptAllCookies');
+            const rejectNonEssentialBtn = document.getElementById('rejectNonEssential');
+            const savePreferencesBtn = document.getElementById('savePreferences');
+            const acceptSelectedBtn = document.getElementById('acceptSelected');
+            const cookiePreferencesLink = document.getElementById('cookiePreferencesLink');
+            
+            // Check if user has already made a cookie choice
+            const cookiesAccepted = localStorage.getItem('cookiesAccepted');
+            
+            if (!cookiesAccepted) {
+                // Show banner after a short delay
+                setTimeout(() => {
+                    cookieBanner.style.display = 'block';
+                }, 1000);
+            }
+            
+            // Open cookie settings modal
+            cookieSettingsBtn.addEventListener('click', function() {
+                cookieModal.style.display = 'flex';
+            });
+            
+            // Close modal
+            closeModalBtn.addEventListener('click', function() {
+                cookieModal.style.display = 'none';
+            });
+            
+            // Accept all cookies
+            acceptAllBtn.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'all');
+                localStorage.setItem('functionalCookies', 'true');
+                localStorage.setItem('analyticsCookies', 'true');
+                localStorage.setItem('advertisingCookies', 'true');
+                cookieBanner.style.display = 'none';
+                showConfirmationMessage('All cookies have been accepted. Thank you!');
+            });
+            
+            // Reject non-essential cookies
+            rejectNonEssentialBtn.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'essential');
+                localStorage.setItem('functionalCookies', 'false');
+                localStorage.setItem('analyticsCookies', 'false');
+                localStorage.setItem('advertisingCookies', 'false');
+                cookieBanner.style.display = 'none';
+                showConfirmationMessage('Only essential cookies have been accepted.');
+            });
+            
+            // Save preferences
+            savePreferencesBtn.addEventListener('click', function() {
+                const functionalChecked = document.getElementById('functionalCookies').checked;
+                const analyticsChecked = document.getElementById('analyticsCookies').checked;
+                const advertisingChecked = document.getElementById('advertisingCookies').checked;
+                
+                localStorage.setItem('cookiesAccepted', 'custom');
+                localStorage.setItem('functionalCookies', functionalChecked);
+                localStorage.setItem('analyticsCookies', analyticsChecked);
+                localStorage.setItem('advertisingCookies', advertisingChecked);
+                
+                cookieModal.style.display = 'none';
+                
+                let message = 'Your cookie preferences have been saved.';
+                if (!functionalChecked && !analyticsChecked && !advertisingChecked) {
+                    message = 'Only essential cookies have been accepted.';
+                }
+                
+                showConfirmationMessage(message);
+            });
+            
+            // Accept selected cookies
+            acceptSelectedBtn.addEventListener('click', function() {
+                const functionalChecked = document.getElementById('functionalCookies').checked;
+                const analyticsChecked = document.getElementById('analyticsCookies').checked;
+                const advertisingChecked = document.getElementById('advertisingCookies').checked;
+                
+                localStorage.setItem('cookiesAccepted', 'custom');
+                localStorage.setItem('functionalCookies', functionalChecked);
+                localStorage.setItem('analyticsCookies', analyticsChecked);
+                localStorage.setItem('advertisingCookies', advertisingChecked);
+                
+                cookieModal.style.display = 'none';
+                cookieBanner.style.display = 'none';
+                
+                let message = 'Your selected cookies have been accepted.';
+                if (!functionalChecked && !analyticsChecked && !advertisingChecked) {
+                    message = 'Only essential cookies have been accepted.';
+                }
+                
+                showConfirmationMessage(message);
+            });
+            
+            // Cookie preferences link in footer
+            cookiePreferencesLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                cookieModal.style.display = 'flex';
+                
+                // Set toggle states based on saved preferences
+                const functionalCookies = localStorage.getItem('functionalCookies');
+                const analyticsCookies = localStorage.getItem('analyticsCookies');
+                const advertisingCookies = localStorage.getItem('advertisingCookies');
+                
+                if (functionalCookies !== null) {
+                    document.getElementById('functionalCookies').checked = functionalCookies === 'true';
+                }
+                
+                if (analyticsCookies !== null) {
+                    document.getElementById('analyticsCookies').checked = analyticsCookies === 'true';
+                }
+                
+                if (advertisingCookies !== null) {
+                    document.getElementById('advertisingCookies').checked = advertisingCookies === 'true';
+                }
+            });
+            
+            // Show confirmation message
+            function showConfirmationMessage(message) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background-color: var(--success-green);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 5px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 3000;
+                    font-weight: 600;
+                    max-width: 300px;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                
+                notification.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+                
+                // Add CSS for animations
+                if (!document.querySelector('#notificationStyles')) {
+                    const style = document.createElement('style');
+                    style.id = 'notificationStyles';
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from { transform: translateX(100%); opacity: 0; }
+                            to { transform: translateX(0); opacity: 1; }
+                        }
+                        @keyframes slideOut {
+                            from { transform: translateX(0); opacity: 1; }
+                            to { transform: translateX(100%); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === cookieModal) {
+                    cookieModal.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        const mobileNav = document.getElementById('mainNav');
+                        const mobileBtn = document.getElementById('mobileMenuBtn');
+                        const mobileIcon = mobileBtn.querySelector('i');
+                        
+                        if (mobileNav.classList.contains('active')) {
+                            mobileNav.classList.remove('active');
+                            mobileIcon.classList.remove('fa-times');
+                            mobileIcon.classList.add('fa-bars');
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

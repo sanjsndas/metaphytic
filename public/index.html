@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metaphytic Garden Codex | Your Gardening Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d528a;
+            --accent-blue: #4a90e2;
+            --light-blue: #ebf8ff;
+            --text-dark: #2d3748;
+            --text-light: #f7fafc;
+            --off-white: #f8f9fa;
+            --success-green: #48bb78;
+            --warning-yellow: #ecc94b;
+            --garden-green: #2e7d32;
+            --earth-brown: #5d4037;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--garden-green));
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #81c784;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #81c784;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #81c784;
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1578301978018-3005759f48f7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2020&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 5rem 2rem;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--garden-green);
+            color: var(--text-light);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid var(--garden-green);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: #81c784;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 3rem;
+            color: var(--garden-green);
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--garden-green);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Featured Articles */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .article-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .article-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-img {
+            transform: scale(1.05);
+        }
+
+        .article-content {
+            padding: 1.8rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background-color: #e8f5e9;
+            color: var(--garden-green);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .article-excerpt {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .read-more {
+            color: var(--garden-green);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+            text-decoration: underline;
+        }
+
+        /* Gardening Tips */
+        .tips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .tip-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 2.2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--garden-green);
+            transition: transform 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tip-icon {
+            font-size: 2.8rem;
+            color: var(--garden-green);
+            margin-bottom: 1.2rem;
+        }
+
+        .tip-title {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.2rem;
+        }
+
+        /* Plant Database */
+        .plant-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            background-color: white;
+            border: 2px solid #e0f2f1;
+            border-radius: 50px;
+            color: var(--garden-green);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--garden-green);
+            color: white;
+            border-color: var(--garden-green);
+            transform: scale(1.05);
+        }
+
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .plant-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .plant-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .plant-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .plant-info {
+            padding: 1.8rem;
+        }
+
+        .plant-name {
+            font-size: 1.4rem;
+            color: var(--garden-green);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .plant-scientific {
+            font-style: italic;
+            color: var(--secondary-blue);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .plant-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .plant-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dark);
+            background: #f1f8e9;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        /* Garden Gallery */
+        .gallery-section {
+            margin-bottom: 5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Seasonal Guide */
+        .seasonal-guide {
+            background-color: #f1f8e9;
+            padding: 3.5rem 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 5rem;
+            border-left: 8px solid var(--garden-green);
+        }
+
+        .seasonal-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .seasonal-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .seasonal-text h3 {
+            color: var(--garden-green);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .seasonal-text p {
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .seasonal-text ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .seasonal-text li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 0.5rem;
+        }
+
+        .seasonal-text li:before {
+            content: "🌱";
+            position: absolute;
+            left: -1.5rem;
+        }
+
+        .seasonal-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .seasonal-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .seasonal-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 4rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.8rem;
+            color: #81c784;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: #81c784;
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-col p {
+            margin-bottom: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-info i {
+            color: #81c784;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #81c784;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: #81c784;
+            padding-left: 8px;
+        }
+
+        .footer-links a i {
+            color: #81c784;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .newsletter-form button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #81c784;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #66bb6a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container, .header-container, .footer-container {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.2rem;
+                width: 100%;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+                min-height: 70vh;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .mobile-nav {
+                display: none;
+                width: 100%;
+                text-align: center;
+                padding-top: 1.5rem;
+            }
+
+            .mobile-nav.active {
+                display: block;
+            }
+            
+            .section-title {
+                margin: 3rem 0 2rem;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container, .header-container, .footer-container {
+                padding: 0 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .articles-grid, .plant-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Metaphytic <span>Garden Codex</span></h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="mobile-nav" id="mainNav">
+                <ul>
+                     <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="cookies.html">Cookies Policy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Cultivate Your Paradise with Metaphytic Garden Codex</h2>
+            <p>Discover comprehensive gardening knowledge, seasonal guides, plant databases, and expert tips to transform your outdoor space into a thriving sanctuary. Whether you're a novice gardener or an experienced horticulturist, our codex provides the wisdom you need.</p>
+            <a href="#articles" class="cta-button">Explore Our Gardening Guides</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Featured Articles -->
+        <section id="articles">
+            <h2 class="section-title">Featured Gardening Articles</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Soil Preparation" class="article-img">
+                    <div class="article-content">
+                        <span class="article-category">Soil Science</span>
+                        <h3 class="article-title">The Complete Guide to Soil Preparation and Amendment</h3>
+                        <p class="article-excerpt">Learn how to analyze, prepare, and amend your garden soil for optimal plant health and productivity. Discover the secrets of pH balance, nutrient composition, and organic matter integration.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1598880940080-ff9a29891b85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Companion Planting" class="article-img">
+                    <div class="article-content">
+                        <span class="article-category">Plant Relationships</span>
+                        <h3 class="article-title">Companion Planting: Nature's Symbiotic Garden Relationships</h3>
+                        <p class="article-excerpt">Explore the fascinating world of plant companionship. Discover which plants thrive together, which combinations deter pests, and how to create a balanced, self-sustaining garden ecosystem.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Water Conservation" class="article-img">
+                    <div class="article-content">
+                        <span class="article-category">Sustainable Gardening</span>
+                        <h3 class="article-title">Water-Wise Gardening: Conservation Techniques for Arid Climates</h3>
+                        <p class="article-excerpt">Master the art of xeriscaping and water conservation. Learn about drought-resistant plants, efficient irrigation systems, and soil moisture retention techniques for sustainable gardening.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- New Article Cards -->
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Organic Gardening" class="article-img">
+                    <div class="article-content">
+                        <span class="article-category">Organic Methods</span>
+                        <h3 class="article-title">Organic Gardening: Chemical-Free Solutions for Healthy Plants</h3>
+                        <p class="article-excerpt">Explore natural fertilizers, pest control methods, and soil building techniques that promote biodiversity and sustainable gardening practices without synthetic chemicals.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1464454709131-ffd692591ee5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Container Gardening" class="article-img">
+                    <div class="article-content">
+                        <span class="article-category">Urban Gardening</span>
+                        <h3 class="article-title">Container Gardening: Maximizing Small Spaces for Green Thumbs</h3>
+                        <p class="article-excerpt">Learn how to create lush gardens in small spaces using containers. Discover the best plants for pots, soil mixes, and design tips for balcony and patio gardens.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1629470937900-f9ef0f2a8086?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Pruning Techniques" class="article-img">
+                    <div class="article-content">
+                        <span class="article-category">Garden Maintenance</span>
+                        <h3 class="article-title">Pruning Mastery: When and How to Prune Your Plants for Optimal Growth</h3>
+                        <p class="article-excerpt">Master the art of pruning with our comprehensive guide. Learn timing, techniques, and tools for different plant types to encourage healthy growth and abundant blooms.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gardening Tips -->
+        <section id="tips">
+            <h2 class="section-title">Essential Gardening Tips</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3 class="tip-title">Understanding Sunlight Requirements</h3>
+                    <p>Different plants have varying sunlight needs. Learn to identify full sun, partial shade, and full shade areas in your garden to match plants with their ideal growing conditions for optimal health and productivity.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3 class="tip-title">Proper Watering Techniques</h3>
+                    <p>Water deeply but infrequently to encourage strong root growth. The best time to water is early morning, which reduces evaporation and prevents fungal diseases. Always water at the soil level, not the leaves.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 class="tip-title">Natural Pest Control Methods</h3>
+                    <p>Combat garden pests with natural solutions. Introduce beneficial insects like ladybugs, use companion planting strategies, and create homemade sprays with garlic, neem oil, or soap to protect your plants without chemicals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plant Database -->
+        <section id="plants">
+            <h2 class="section-title">Plant Database</h2>
+            <div class="plant-filter">
+                <button class="filter-btn active" data-filter="all">All Plants</button>
+                <button class="filter-btn" data-filter="vegetable">Vegetables</button>
+                <button class="filter-btn" data-filter="herb">Herbs</button>
+                <button class="filter-btn" data-filter="flower">Flowers</button>
+                <button class="filter-btn" data-filter="fruit">Fruits</button>
+            </div>
+            <div class="plant-grid">
+                <!-- Original Plants -->
+                <div class="plant-card" data-category="vegetable">
+                    <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Tomato Plant" class="plant-img">
+                    <div class="plant-info">
+                        <h3 class="plant-name">Tomato</h3>
+                        <p class="plant-scientific">Solanum lycopersicum</p>
+                        <p>Juicy, versatile fruits that thrive in full sun with consistent watering. Perfect for salads, sauces, and fresh eating.</p>
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Full Sun</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Regular Water</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Warm Climate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="plant-card" data-category="herb">
+                    <img src="https://images.unsplash.com/photo-1518773553398-650c184e0bb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Basil Plant" class="plant-img">
+                    <div class="plant-info">
+                        <h3 class="plant-name">Basil</h3>
+                        <p class="plant-scientific">Ocimum basilicum</p>
+                        <p>Aromatic culinary herb with a sweet, peppery flavor. Excellent for pesto, sauces, and garnishes.</p>
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Full Sun</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Moderate Water</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Warm Climate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="plant-card" data-category="flower">
+                    <img src="https://images.unsplash.com/photo-1596463989140-3b600dab72e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Lavender Plant" class="plant-img">
+                    <div class="plant-info">
+                        <h3 class="plant-name">Lavender</h3>
+                        <p class="plant-scientific">Lavandula angustifolia</p>
+                        <p>Fragrant perennial with beautiful purple flowers. Known for its calming scent and medicinal properties.</p>
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Full Sun</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Low Water</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Mediterranean</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Plant Cards -->
+                <div class="plant-card" data-category="vegetable">
+                    <img src="https://images.unsplash.com/photo-1596041527403-9d582aa8d12b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Carrot Plant" class="plant-img">
+                    <div class="plant-info">
+                        <h3 class="plant-name">Carrot</h3>
+                        <p class="plant-scientific">Daucus carota</p>
+                        <p>Sweet, crunchy root vegetables that prefer loose, sandy soil. Rich in beta-carotene and perfect for fresh eating or cooking.</p>
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Full Sun</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Consistent Water</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Cool Season</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="plant-card" data-category="herb">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Rosemary Plant" class="plant-img">
+                    <div class="plant-info">
+                        <h3 class="plant-name">Rosemary</h3>
+                        <p class="plant-scientific">Rosmarinus officinalis</p>
+                        <p>Woody perennial herb with fragrant needle-like leaves. Excellent for seasoning meats, potatoes, and breads.</p>
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Full Sun</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Low Water</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Mediterranean</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="plant-card" data-category="flower">
+                    <img src="https://images.unsplash.com/photo-1559521783-1d1599583485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Sunflower Plant" class="plant-img">
+                    <div class="plant-info">
+                        <h3 class="plant-name">Sunflower</h3>
+                        <p class="plant-scientific">Helianthus annuus</p>
+                        <p>Tall, cheerful flowers that follow the sun. Produces edible seeds and attracts pollinators to your garden.</p>
+                        <div class="plant-details">
+                            <div class="plant-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Full Sun</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Moderate Water</span>
+                            </div>
+                            <div class="plant-detail">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Warm Climate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Garden Gallery -->
+        <section id="gallery" class="gallery-section">
+            <h2 class="section-title">Garden Inspiration Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="English Garden">
+                    <div class="gallery-overlay">
+                        <h4>English Cottage Garden</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1545243421-89e5c9b6d12c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Vegetable Garden">
+                    <div class="gallery-overlay">
+                        <h4>Productive Vegetable Garden</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Japanese Garden">
+                    <div class="gallery-overlay">
+                        <h4>Japanese Zen Garden</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563302465-f7c12b3d8ee3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Herb Garden">
+                    <div class="gallery-overlay">
+                        <h4>Medicinal Herb Garden</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Water Garden">
+                    <div class="gallery-overlay">
+                        <h4>Water Conservation Garden</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Butterfly Garden">
+                    <div class="gallery-overlay">
+                        <h4>Pollinator Paradise</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seasonal Guide -->
+        <section id="seasonal">
+            <h2 class="section-title">Seasonal Gardening Guide</h2>
+            <div class="seasonal-guide">
+                <div class="seasonal-content">
+                    <div class="seasonal-text">
+                        <h3>Spring Planting Calendar</h3>
+                        <p>Spring is the season of renewal and growth in the garden. As temperatures rise and daylight increases, it's time to prepare your garden beds and start sowing seeds.</p>
+                        <p><strong>Key Tasks for Spring:</strong></p>
+                        <ul>
+                            <li>Prepare soil by adding compost and organic matter</li>
+                            <li>Start seeds indoors for warm-season crops</li>
+                            <li>Direct sow cool-season vegetables like lettuce, peas, and spinach</li>
+                            <li>Divide and transplant perennials</li>
+                            <li>Apply mulch to retain moisture and suppress weeds</li>
+                            <li>Prune flowering shrubs after they bloom</li>
+                            <li>Plant bare-root trees and shrubs</li>
+                        </ul>
+                        <p>Remember to harden off seedlings before transplanting them outdoors, and be prepared to protect tender plants from unexpected late frosts. Spring is also the perfect time to test your soil and amend it based on the results.</p>
+                    </div>
+                    <div class="seasonal-image">
+                        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Spring Garden">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Metaphytic Garden Codex</h3>
+                <p>Your comprehensive guide to gardening wisdom, techniques, and inspiration. Cultivate knowledge, grow beauty, and harvest joy with our extensive gardening resources.</p>
+                <div class="contact-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <p><strong>Address:</strong></p>
+                        <p>123 Botanical Way, Greendale, GD 56789</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <p><strong>Phone:</strong></p>
+                        <p>(555) 123-GROW (4769)</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <p><strong>Email:</strong></p>
+                        <p>info@metaphyticgardencodex.com</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#articles"><i class="fas fa-chevron-right"></i> Articles</a></li>
+                    <li><a href="#tips"><i class="fas fa-chevron-right"></i> Gardening Tips</a></li>
+                    <li><a href="#plants"><i class="fas fa-chevron-right"></i> Plant Database</a></li>
+                    <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Garden Gallery</a></li>
+                    <li><a href="#seasonal"><i class="fas fa-chevron-right"></i> Seasonal Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Gardening Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Soil Testing Guide</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Pest Identification</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Planting Calendar</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Garden Planning Tools</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Composting Methods</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Pruning Techniques</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Monthly Newsletter</h3>
+                <p>Subscribe to our monthly gardening newsletter for seasonal tips, plant highlights, and exclusive content. Get the latest gardening wisdom delivered to your inbox.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit">Subscribe Now</button>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">We respect your privacy. Unsubscribe at any time.</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Metaphytic Garden Codex. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for gardeners everywhere.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (nav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Plant filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const plants = document.querySelectorAll('.plant-card');
+                
+                plants.forEach(plant => {
+                    if (filter === 'all' || plant.getAttribute('data-category') === filter) {
+                        plant.style.display = 'block';
+                        setTimeout(() => {
+                            plant.style.opacity = '1';
+                        }, 10);
+                    } else {
+                        plant.style.opacity = '0';
+                        setTimeout(() => {
+                            plant.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .cta-button').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // Only process internal links starting with #
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = href;
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        const mobileNav = document.getElementById('mainNav');
+                        const mobileBtn = document.getElementById('mobileMenuBtn');
+                        const mobileIcon = mobileBtn.querySelector('i');
+                        
+                        if (mobileNav.classList.contains('active')) {
+                            mobileNav.classList.remove('active');
+                            mobileIcon.classList.remove('fa-times');
+                            mobileIcon.classList.add('fa-bars');
+                        }
+                    }
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form button').addEventListener('click', function(e) {
+            e.preventDefault();
+            const emailInput = document.querySelector('.newsletter-form input');
+            const email = emailInput.value;
+            
+            if (email && email.includes('@')) {
+                alert('Thank you for subscribing to our gardening newsletter! You\'ll receive our next edition soon.');
+                emailInput.value = '';
+            } else {
+                alert('Please enter a valid email address.');
+                emailInput.focus();
+            }
+        });
+
+        // Add animation to cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all article and plant cards
+        document.querySelectorAll('.article-card, .plant-card, .tip-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
